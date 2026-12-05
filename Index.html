@@ -76,4 +76,440 @@
     gap: 6px;
     background: #152238;
     border: 1px solid #2a3c60;
-    color: var(--
+    color: var(--ice);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  /* Download button */
+  .dl-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--blue2), var(--blue) 55%, var(--ice));
+    box-shadow: 0 10px 28px rgba(59,158,255,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+  }
+  .dl-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(59,158,255,.45);
+  }
+  .dl-btn:active:not(:disabled) { transform: translateY(0); }
+  .dl-btn:disabled {
+    opacity: .85;
+    cursor: wait;
+  }
+  .dl-btn .ico { font-size: 20px; line-height: 1; }
+
+  /* Progress panel */
+  .progress-box {
+    display: none;
+    margin-top: 16px;
+    text-align: left;
+    background: #0a1220;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .progress-box.on { display: block; }
+  .prog-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .prog-top .pct { color: var(--ice); }
+  .bar {
+    height: 8px;
+    background: #1a283c;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue2), var(--ice));
+    transition: width .2s ease;
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .prog-meta b { color: var(--text); font-weight: 600; }
+  .status-line {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ice);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .spin {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(126,200,255,.25);
+    border-top-color: var(--ice);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .done { color: var(--green); }
+
+  .hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Details */
+  .section {
+    margin-top: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+  }
+  .section h2 {
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #182234;
+    font-size: 14px;
+  }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .row:first-of-type { padding-top: 0; }
+  .row .k { color: var(--muted); }
+  .row .v { font-weight: 700; text-align: right; }
+
+  .privacy {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .privacy b { color: var(--text); }
+  .privacy ul {
+    margin: 10px 0 0 18px;
+  }
+  .privacy li { margin-bottom: 6px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .feat {
+    background: #0c1422;
+    border: 1px solid #1a283c;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .feat strong {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #5a6a88;
+  }
+  footer a { color: var(--ice); text-decoration: none; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 80px);
+    background: #123524;
+    color: #6dffb0;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: transform .3s;
+    z-index: 50;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.on { transform: translate(-50%, 0); }
+  .toast.err { background: #3a1520; color: #ff8fa3; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="logo-wrap">
+      <img src="assets/logo.png" alt="CrazyType Keyboard" width="78" height="78" />
+    </div>
+    <div class="brand">CrazyType Keyboard</div>
+    <div class="tag">AI-powered · Roman Urdu · Winter Edition</div>
+    <div class="ver-pill">❄ Version 3.0.6 &nbsp;·&nbsp; Build 28</div>
+
+    <button class="dl-btn" id="dlBtn" type="button" onclick="startDownload()">
+      <span class="ico">⬇</span>
+      <span id="dlLabel">Download APK</span>
+    </button>
+
+    <div class="progress-box" id="progBox">
+      <div class="prog-top">
+        <span id="progState">Preparing…</span>
+        <span class="pct" id="progPct">0%</span>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog-meta">
+        <span>Speed: <b id="progSpeed">—</b></span>
+        <span>Size: <b id="progSize">—</b></span>
+      </div>
+      <div class="status-line" id="statusLine">
+        <div class="spin" id="spin"></div>
+        <span id="statusText">Connecting to server…</span>
+      </div>
+    </div>
+
+    <p class="hint">File saves as <b style="color:var(--text)">crazytype keyboard.apk</b> · Android 7.0+</p>
+  </div>
+
+  <div class="section">
+    <h2>App details</h2>
+    <div class="row"><span class="k">Name</span><span class="v">CrazyType Keyboard</span></div>
+    <div class="row"><span class="k">Version</span><span class="v">3.0.6 (28)</span></div>
+    <div class="row"><span class="k">Package</span><span class="v">com.mrcrazy.keyboard</span></div>
+    <div class="row"><span class="k">Size</span><span class="v" id="apkSizeLabel">~ check on download</span></div>
+    <div class="row"><span class="k">Requires</span><span class="v">Android 7.0+</span></div>
+    <div class="row"><span class="k">Updated</span><span class="v">December 2026</span></div>
+  </div>
+
+  <div class="section">
+    <h2>What's included</h2>
+    <div class="features">
+      <div class="feat"><strong>🤖 AI tools</strong>Polish · English · summary</div>
+      <div class="feat"><strong>❄ Winter themes</strong>6 ice & snow styles</div>
+      <div class="feat"><strong>📍 Smart banners</strong>Welcome · weather · spam links</div>
+      <div class="feat"><strong>🔊 HMX sound</strong>Thocky key audio</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Privacy</h2>
+    <div class="privacy">
+      <b>CrazyType Keyboard</b> is built for typing comfort. We keep data use minimal.
+      <ul>
+        <li><b>Clipboard</b> history stays on your phone (optional). Sensitive codes are never saved to history.</li>
+        <li><b>Location</b> is only used for weather / area welcome banners when you allow it.</li>
+        <li><b>AI features</b> send the text you choose to process — not your full chat history.</li>
+        <li><b>Anonymous device ping</b> (model, app version) may be used for updates & stability. No personal identity is required.</li>
+        <li>We do <b>not</b> sell your data. You can revoke keyboard / location permission anytime in Android Settings.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Install tip</h2>
+    <div class="privacy">
+      After download, open the APK → allow <b>Install unknown apps</b> for your browser/file manager if asked → Install → then enable <b>CrazyType Keyboard</b> in Settings → System → Languages & input → On-screen keyboard.
+    </div>
+  </div>
+
+  <footer>
+    CrazyType Digital · <a href="https://mrcrazydev.netlify.app/" target="_blank" rel="noopener">mrcrazydev.netlify.app</a>
+  </footer>
+</div>
+
+<script>
+  // APK path inside assets — host this file as: assets/crazytype-keyboard.apk
+  const APK_URL = 'assets/crazytype-keyboard.apk';
+  const SAVE_NAME = 'crazytype keyboard.apk';
+
+  const $ = id => document.getElementById(id);
+
+  function toast(msg, err) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast on' + (err ? ' err' : '');
+    setTimeout(() => t.classList.remove('on'), 3200);
+  }
+
+  function fmtBytes(n) {
+    if (!n || n < 0) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function fmtSpeed(bps) {
+    if (!bps || bps < 0) return '—';
+    if (bps < 1024) return Math.round(bps) + ' B/s';
+    if (bps < 1024 * 1024) return (bps / 1024).toFixed(1) + ' KB/s';
+    return (bps / (1024 * 1024)).toFixed(2) + ' MB/s';
+  }
+
+  let busy = false;
+
+  async function startDownload() {
+    if (busy) return;
+    busy = true;
+
+    const btn = $('dlBtn');
+    const box = $('progBox');
+    const bar = $('progBar');
+    const pctEl = $('progPct');
+    const speedEl = $('progSpeed');
+    const sizeEl = $('progSize');
+    const stateEl = $('progState');
+    const statusText = $('statusText');
+    const spin = $('spin');
+    const statusLine = $('statusLine');
+
+    btn.disabled = true;
+    $('dlLabel').textContent = 'Downloading…';
+    box.classList.add('on');
+    bar.style.width = '0%';
+    pctEl.textContent = '0%';
+    speedEl.textContent = '—';
+    sizeEl.textContent = '—';
+    stateEl.textContent = 'Connecting…';
+    statusText.textContent = 'Fetching APK from server…';
+    statusLine.classList.remove('done');
+    spin.style.display = 'block';
+
+    const t0 = performance.now();
+    let loaded = 0;
+    let total = 0;
+
+    try {
+      const res = await fetch(APK_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('APK not found (HTTP ' + res.status + '). Upload assets/crazytype-keyboard.apk');
+
+      total = Number(res.headers.get('Content-Length') || 0);
+      if (total > 0) {
+        sizeEl.textContent = fmtBytes(total);
+        $('apkSizeLabel').textContent = fmtBytes(total);
+      }
+
+      const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+      let blob;
+
+      if (reader) {
+        const chunks = [];
+        stateEl.textContent = 'Downloading';
+        statusText.textContent = 'Transfer in progress…';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          const elapsed = (performance.now() - t0) / 1000;
+          const speed = loaded / Math.max(elapsed, 0.05);
+          speedEl.textContent = fmtSpeed(speed);
+
+          if (total > 0) {
+            const pct = Math.min(100, Math.round((loaded / total) * 100));
+            bar.style.width = pct + '%';
+            pctEl.textContent = pct + '%';
+            sizeEl.textContent = fmtBytes(loaded) + ' / ' + fmtBytes(total);
+          } else {
+            // indeterminate-ish: pulse by loaded size
+            const fake = Math.min(92, 10 + Math.round(loaded / 50000));
+            bar.style.width = fake + '%';
+            pctEl.textContent = fmtBytes(loaded);
+            sizeEl.textContent = fmtBytes(loaded);
+          }
+        }
+        blob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
+      } else {
+        // Fallback for older browsers
+        stateEl.textContent = 'Downloading';
+        const buf = await res.arrayBuffer();
+        loaded = buf.byteLength;
+        blob = new Blob([buf], { type: 'application/vnd.android.package-archive' });
+        bar.style.width = '100%';
+        pctEl.textContent = '100%';
+        sizeEl.textContent = fmtBytes(loaded);
+        const elapsed = (performance.now() - t0) / 1000;
+        speedEl.textContent = fmtSpeed(loaded / Math.max(elapsed, 0.05));
+      }
+
+      // Complete UI
+      bar.style.width = '100%';
+      pctEl.textContent = '100%';
+      if (total <= 0) sizeEl.textContent = fmtBytes(blob.size);
+      stateEl.textContent = 'Complete';
+      spin.style.display = 'none';
+      statusLine.classList.add('done');
+      statusText.textContent = '✓ Ready — saving file…';
+
+      // Trigger save as "crazytype keyboard.apk"
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = SAVE_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      $('dlLabel').textContent = 'Download again';
+      toast('Download complete · crazytype keyboard.apk');
+    } catch (e) {
+      stateEl.textContent = 'Failed';
+      spin.style.display = 'none';
+      statusText.textContent = e.message || 'Download failed';
+      statusLine.classList.remove('done');
+      toast(e.message || 'Download failed', true);
+      $('dlLabel').textContent = 'Retry download';
+    } finally {
+      busy = false;
+      btn.disabled = false;
+    }
+  }
+
+  // Optional: probe size on load
+  (async () => {
+    try {
+      const res = await fetch(APK_URL, { method: 'HEAD', cache: 'no-store' });
+      if (res.ok) {
+        const len = Number(res.headers.get('Content-Length') || 0);
+        if (len > 0) $('apkSizeLabel').textContent = fmtBytes(len);
+      }
+    } catch (_) {}
+  })();
+</script>
+</body>
+</html>
