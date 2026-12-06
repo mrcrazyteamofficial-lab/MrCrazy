@@ -39,4 +39,215 @@
   .logo-wrap img { width: 80px; height: 80px; object-fit: contain; }
   .brand {
     font-size: 1.65rem; font-weight: 900;
-    background: linear-gradient(90deg
+    background: linear-gradient(90deg, #fff, var(--ice));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tag { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+  .ver-pill {
+    display: inline-flex; gap: 6px; background: #0e2038; border: 1px solid #2a5080;
+    color: var(--ice); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .dl-btn {
+    width: 100%; border: 0; border-radius: 16px; padding: 16px 20px; font-size: 16px; font-weight: 800;
+    color: #fff; cursor: pointer; background: linear-gradient(135deg, var(--blue2), var(--blue) 50%, var(--ice));
+    box-shadow: 0 12px 32px rgba(59,158,255,.4); display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .dl-btn:disabled { opacity: .85; cursor: wait; }
+  .progress-box { display: none; margin-top: 14px; background: #081420; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-align: left; }
+  .progress-box.on { display: block; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .prog-top .pct { color: var(--ice); }
+  .bar { height: 8px; background: #152838; border-radius: 999px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--blue2), var(--ice)); }
+  .prog-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .prog-meta b { color: var(--text); }
+  .status-line { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ice); display: flex; align-items: center; gap: 8px; }
+  .spin { width: 14px; height: 14px; border: 2px solid rgba(126,200,255,.25); border-top-color: var(--ice); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .done { color: #2dd4a8; }
+  .hint { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .section { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; }
+  .section h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 800; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #122438; font-size: 14px; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: var(--muted); } .row .v { font-weight: 700; text-align: right; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .feat { background: #0a1524; border: 1px solid #1a3050; border-radius: 14px; padding: 12px; font-size: 12px; color: var(--muted); }
+  .feat strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+  .privacy { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .privacy b { color: var(--text); } .privacy ul { margin: 10px 0 0 18px; } .privacy li { margin-bottom: 6px; }
+  footer { text-align: center; margin-top: 24px; font-size: 12px; color: #5a7a98; }
+  footer a { color: var(--ice); text-decoration: none; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px); background: #123524; color: #6dffb0; padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 13px; transition: transform .3s; z-index: 50; max-width: 90vw; text-align: center; }
+  .toast.on { transform: translate(-50%, 0); } .toast.err { background: #3a1520; color: #ff8fa3; }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">Winter Edition</div>
+    <div class="logo-wrap"><img src="assets/logo.png" alt="CrazyType" width="80" height="80" /></div>
+    <div class="brand">CrazyType Keyboard</div>
+    <div class="tag">AI · Suggestions · Frost themes · Roman Urdu</div>
+    <div class="ver-pill">Version 3.0.14 · Build 36</div>
+    <button class="dl-btn" id="dlBtn" type="button" onclick="startDownload()">
+      <span>⬇</span><span id="dlLabel">Download Winter APK</span>
+    </button>
+    <div class="progress-box" id="progBox">
+      <div class="prog-top"><span id="progState">Preparing...</span><span class="pct" id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog-meta"><span>Speed: <b id="progSpeed">-</b></span><span>Size: <b id="progSize">-</b></span></div>
+      <div class="status-line" id="statusLine"><div class="spin" id="spin"></div><span id="statusText">Connecting...</span></div>
+    </div>
+    <p class="hint">Saves as <b style="color:var(--text)">crazytype keyboard.apk</b> · Android 7.0+</p>
+  </div>
+  <div class="section">
+    <h2>App details</h2>
+    <div class="row"><span class="k">Name</span><span class="v">CrazyType Keyboard</span></div>
+    <div class="row"><span class="k">Edition</span><span class="v">Winter 2026</span></div>
+    <div class="row"><span class="k">Version</span><span class="v">3.0.14 (36)</span></div>
+    <div class="row"><span class="k">Package</span><span class="v">com.mrcrazy.keyboard</span></div>
+    <div class="row"><span class="k">Size</span><span class="v" id="apkSizeLabel">~ on download</span></div>
+    <div class="row"><span class="k">Requires</span><span class="v">Android 7.0+</span></div>
+  </div>
+  <div class="section">
+    <h2>Winter features</h2>
+    <div class="features">
+      <div class="feat"><strong>Frost themes</strong>6 ice and snow looks</div>
+      <div class="feat"><strong>Smart suggest</strong>Admin + training</div>
+      <div class="feat"><strong># Professional</strong>Urdu / English polish</div>
+      <div class="feat"><strong>Banners</strong>Welcome · weather · spam</div>
+      <div class="feat"><strong>Month end</strong>Typing summary</div>
+      <div class="feat"><strong>HMX sound</strong>Thocky key audio</div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Privacy</h2>
+    <div class="privacy"><b>CrazyType Keyboard</b> keeps data use minimal.
+      <ul>
+        <li><b>Clipboard</b> stays on your phone (optional).</li>
+        <li><b>Location</b> only for weather / area welcome when allowed.</li>
+        <li><b>AI / # polish</b> sends only the text you choose.</li>
+        <li><b>Anonymous ping</b> for updates.</li>
+        <li>We do <b>not</b> sell your data.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Install tip</h2>
+    <div class="privacy">Download APK, allow Install unknown apps, Install, then enable CrazyType Keyboard in Settings.</div>
+  </div>
+  <footer>CrazyType Digital · Winter Edition<br>
+    <a href="https://mrcrazydev.netlify.app/" target="_blank" rel="noopener">mrcrazydev.netlify.app</a>
+  </footer>
+</div>
+<script>
+const APK_URL = "assets/crazytype-keyboard.apk";
+const SAVE_NAME = "crazytype keyboard.apk";
+const $ = id => document.getElementById(id);
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = "toast on" + (err ? " err" : "");
+  setTimeout(() => t.classList.remove("on"), 3200);
+}
+function fmtBytes(n) {
+  if (!n || n < 0) return "-";
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / (1024 * 1024)).toFixed(2) + " MB";
+}
+function fmtSpeed(bps) {
+  if (!bps || bps < 0) return "-";
+  if (bps < 1024) return Math.round(bps) + " B/s";
+  if (bps < 1024 * 1024) return (bps / 1024).toFixed(1) + " KB/s";
+  return (bps / (1024 * 1024)).toFixed(2) + " MB/s";
+}
+let busy = false;
+async function startDownload() {
+  if (busy) return; busy = true;
+  const btn = $("dlBtn"); $("dlLabel").textContent = "Downloading..."; btn.disabled = true;
+  $("progBox").classList.add("on"); $("progBar").style.width = "0%"; $("progPct").textContent = "0%";
+  $("progSpeed").textContent = "-"; $("progSize").textContent = "-"; $("progState").textContent = "Connecting...";
+  $("statusText").textContent = "Fetching APK..."; $("statusLine").classList.remove("done"); $("spin").style.display = "block";
+  const t0 = performance.now(); let loaded = 0, total = 0;
+  try {
+    const res = await fetch(APK_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("APK not found. Place assets/crazytype-keyboard.apk");
+    total = Number(res.headers.get("Content-Length") || 0);
+    if (total > 0) { $("progSize").textContent = fmtBytes(total); $("apkSizeLabel").textContent = fmtBytes(total); }
+    const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+    let blob;
+    if (reader) {
+      const chunks = [];
+      $("progState").textContent = "Downloading"; $("statusText").textContent = "Transfer in progress...";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); loaded += value.byteLength;
+        $("progSpeed").textContent = fmtSpeed(loaded / Math.max((performance.now() - t0) / 1000, 0.05));
+        if (total > 0) {
+          const pct = Math.min(100, Math.round((loaded / total) * 100));
+          $("progBar").style.width = pct + "%"; $("progPct").textContent = pct + "%";
+          $("progSize").textContent = fmtBytes(loaded) + " / " + fmtBytes(total);
+        } else {
+          $("progBar").style.width = Math.min(92, 10 + Math.round(loaded / 50000)) + "%";
+          $("progPct").textContent = fmtBytes(loaded); $("progSize").textContent = fmtBytes(loaded);
+        }
+      }
+      blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
+    } else {
+      const buf = await res.arrayBuffer(); loaded = buf.byteLength;
+      blob = new Blob([buf], { type: "application/vnd.android.package-archive" });
+      $("progBar").style.width = "100%"; $("progPct").textContent = "100%"; $("progSize").textContent = fmtBytes(loaded);
+      $("progSpeed").textContent = fmtSpeed(loaded / Math.max((performance.now() - t0) / 1000, 0.05));
+    }
+    $("progBar").style.width = "100%"; $("progPct").textContent = "100%";
+    if (total <= 0) $("progSize").textContent = fmtBytes(blob.size);
+    $("progState").textContent = "Complete"; $("spin").style.display = "none";
+    $("statusLine").classList.add("done"); $("statusText").textContent = "Ready - saving file...";
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = SAVE_NAME;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    $("dlLabel").textContent = "Download again"; toast("Download complete");
+  } catch (e) {
+    $("progState").textContent = "Failed"; $("spin").style.display = "none";
+    $("statusText").textContent = e.message || "Download failed"; toast(e.message || "Download failed", true);
+    $("dlLabel").textContent = "Retry download";
+  } finally { busy = false; btn.disabled = false; }
+}
+(async () => {
+  try {
+    const res = await fetch(APK_URL, { method: "HEAD", cache: "no-store" });
+    if (res.ok) {
+      const len = Number(res.headers.get("Content-Length") || 0);
+      if (len > 0) $("apkSizeLabel").textContent = fmtBytes(len);
+    }
+  } catch (_) {}
+})();
+(function () {
+  const c = document.getElementById("snow"); const ctx = c.getContext("2d");
+  let w, h, flakes = [];
+  function resize() {
+    w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+    flakes = Array.from({ length: 55 }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.5,
+      v: 0.6 + Math.random() * 1.6, d: -0.4 + Math.random() * 0.8
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(232,244,255,0.85)";
+    for (const f of flakes) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      f.y += f.v; f.x += f.d + Math.sin(f.y * 0.02) * 0.3;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      if (f.x < -4) f.x = w + 4; if (f.x > w + 4) f.x = -4;
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize); resize(); draw();
+})();
+</script>
+</body>
+</html>
