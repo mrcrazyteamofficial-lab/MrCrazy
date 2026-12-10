@@ -1,253 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0a1628" />
-<title>CrazyType Keyboard - Winter Edition</title>
-<link rel="icon" href="assets/logo.png" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1424" media="(prefers-color-scheme: dark)">
+<title>CrazyType Keyboard 3.2.0 – Download for Android</title>
+<meta name="description" content="Download CrazyType Keyboard 3.2.0 for Android: glide typing, English and Urdu keyboards, smart suggestions and AI polish.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #061018; --card: #0c1828; --line: #1a3050; --text: #f0f7ff;
-    --muted: #8aa4c0; --ice: #7ec8ff; --blue: #3b9eff; --blue2: #1a6fcc; --snow: #e8f4ff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-    background: radial-gradient(1000px 560px at 50% -20%, #1a4068 0%, transparent 55%),
-      radial-gradient(700px 400px at 100% 100%, #0e2848 0%, transparent 50%), var(--bg);
-    color: var(--text); min-height: 100vh; line-height: 1.5; overflow-x: hidden;
-  }
-  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .wrap { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 18px 48px; }
-  .hero {
-    text-align: center; background: linear-gradient(165deg, #122640 0%, #0a1828 100%);
-    border: 1px solid var(--line); border-radius: 28px; padding: 32px 22px 26px;
-    box-shadow: 0 24px 60px rgba(0,40,80,.45);
-  }
-  .badge {
-    display: inline-flex; gap: 6px; align-items: center;
-    background: linear-gradient(90deg, #1a5080, #2a70a8); border: 1px solid #4aa0d8;
-    color: var(--snow); font-size: 11px; font-weight: 800; letter-spacing: .08em;
-    text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
-  }
-  .logo-wrap {
-    width: 120px; height: 120px; margin: 0 auto 16px; border-radius: 26px;
-    background: linear-gradient(145deg, #1a3458, #0c1c30); border: 1px solid #2a4a70;
-    display: grid; place-items: center; overflow: hidden;
-  }
-  .logo-wrap img { width: 108px; height: 108px; object-fit: contain; }
-  .brand {
-    font-size: 1.65rem; font-weight: 900;
-    background: linear-gradient(90deg, #fff, var(--ice));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .tag { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
-  .ver-pill {
-    display: inline-flex; gap: 6px; background: #0e2038; border: 1px solid #2a5080;
-    color: var(--ice); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 20px;
-  }
-  .dl-btn {
-    width: 100%; border: 0; border-radius: 16px; padding: 16px 20px; font-size: 16px; font-weight: 800;
-    color: #fff; cursor: pointer; background: linear-gradient(135deg, var(--blue2), var(--blue) 50%, var(--ice));
-    box-shadow: 0 12px 32px rgba(59,158,255,.4); display: flex; align-items: center; justify-content: center; gap: 10px;
-  }
-  .dl-btn:disabled { opacity: .85; cursor: wait; }
-  .progress-box { display: none; margin-top: 14px; background: #081420; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-align: left; }
-  .progress-box.on { display: block; }
-  .prog-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
-  .prog-top .pct { color: var(--ice); }
-  .bar { height: 8px; background: #152838; border-radius: 999px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--blue2), var(--ice)); }
-  .prog-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--muted); }
-  .prog-meta b { color: var(--text); }
-  .status-line { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ice); display: flex; align-items: center; gap: 8px; }
-  .spin { width: 14px; height: 14px; border: 2px solid rgba(126,200,255,.25); border-top-color: var(--ice); border-radius: 50%; animation: spin .7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .done { color: #2dd4a8; }
-  .hint { margin-top: 12px; font-size: 12px; color: var(--muted); }
-  .section { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; }
-  .section h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 800; }
-  .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #122438; font-size: 14px; }
-  .row:last-child { border-bottom: 0; }
-  .row .k { color: var(--muted); } .row .v { font-weight: 700; text-align: right; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .feat { background: #0a1524; border: 1px solid #1a3050; border-radius: 14px; padding: 12px; font-size: 12px; color: var(--muted); }
-  .feat strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
-  .privacy { font-size: 13px; color: var(--muted); line-height: 1.65; }
-  .privacy b { color: var(--text); } .privacy ul { margin: 10px 0 0 18px; } .privacy li { margin-bottom: 6px; }
-  footer { text-align: center; margin-top: 24px; font-size: 12px; color: #5a7a98; }
-  footer a { color: var(--ice); text-decoration: none; }
-  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px); background: #123524; color: #6dffb0; padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 13px; transition: transform .3s; z-index: 50; max-width: 90vw; text-align: center; }
-  .toast.on { transform: translate(-50%, 0); } .toast.err { background: #3a1520; color: #ff8fa3; }
+:root{
+  --bg:#F4F6FA;--surface:#FFFFFF;--ink:#13203A;--muted:#5D6B82;--line:#E2E7EF;
+  --navy:#13203A;--orange:#F0611A;--green:#0F8A4C;--soft:#EEF2F8;
+  --cap:#1B2C4C;--cap-text:#F3F6FB;--board:#E6EBF3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B1424;--surface:#111D33;--ink:#EEF3FA;--muted:#93A3BB;--line:#1F2E48;
+  --soft:#16243D;--board:#0E1A2E;--cap:#22365A;color-scheme:dark;}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.55;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:24px 16px 40px}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;line-height:1.9}
+
+/* store header */
+.app{display:flex;gap:16px;align-items:center}
+.app img{width:84px;height:84px;border-radius:22px;background:#FAFAF8;padding:8px;box-shadow:0 1px 0 var(--line),0 8px 20px rgba(19,32,58,.12)}
+.app h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.dev{color:var(--orange);font-weight:700;font-size:.9rem}
+.sub{color:var(--muted);font-size:.85rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 18px;border-block:1px solid var(--line);padding:12px 0}
+.facts div{text-align:center;font-size:.75rem;color:var(--muted)}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-size:.98rem;color:var(--ink)}
+
+.dl{width:100%;border:0;border-radius:14px;padding:15px;font:800 1rem Manrope,system-ui,sans-serif;color:#fff;
+  background:var(--orange);cursor:pointer;display:flex;justify-content:center;gap:10px;align-items:center;
+  box-shadow:0 8px 22px rgba(240,97,26,.32);transition:transform .15s}
+.dl:active{transform:scale(.98)}
+.dl:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.dl:disabled{opacity:.8;cursor:wait}
+.note{margin-top:10px;text-align:center;font-size:.8rem;color:var(--muted)}
+.prog{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prog.on{display:block}
+.pt{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.pt span:last-child{color:var(--orange)}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .15s}
+.pm{display:flex;justify-content:space-between;margin-top:8px;font-size:.75rem;color:var(--muted)}
+.pm b{color:var(--ink)}
+.prog.ok .pt span:last-child{color:var(--green)}.prog.ok .bar i{background:var(--green)}
+.prog.err .pt span:first-child{color:#D23B3B}
+
+/* phone preview */
+.shot{margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:14px 12px 12px;
+  box-shadow:0 18px 40px rgba(19,32,58,.10)}
+.chat{display:flex;flex-direction:column;gap:6px;padding:4px 4px 12px}
+.msg{max-width:78%;padding:7px 11px;border-radius:14px;font-size:.85rem;background:var(--soft)}
+.msg.me{align-self:flex-end;background:#DCF3E5;color:#13203A}
+.field{border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:.88rem;margin-bottom:10px}
+.field i{display:inline-block;width:2px;height:1em;background:var(--orange);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.kb{background:var(--board);border-radius:16px;padding:8px 6px 8px}
+.jb{display:flex;gap:8px;align-items:center;background:linear-gradient(90deg,#0A5A31,#14A85E);color:#fff;border-radius:12px;
+  padding:6px 10px;margin-bottom:7px;border:1px solid rgba(245,215,110,.65)}
+.jb small{display:block;font-size:.65rem;opacity:.9}
+.jb b{font-size:.75rem}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.sg span+span{border-left:1px solid var(--line)}
+.sg span:first-child{color:var(--orange)}
+.keys{position:relative}
+.r{display:flex;gap:4px;margin-bottom:5px}
+.r.i{padding:0 5%}
+.k{flex:1;height:38px;border-radius:7px;background:var(--cap);color:var(--cap-text);display:grid;place-items:center;
+  font-size:.92rem;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.k.w{flex:1.5;font-size:.72rem;opacity:.85}.k.sp{flex:4.5;font-size:.72rem}
+.k.on{background:var(--orange)}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trail path{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.8;
+  stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.6s ease-in-out .6s infinite}
+@keyframes draw{0%{stroke-dashoffset:400}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.cap{text-align:center;font-size:.78rem;color:var(--muted);margin-top:8px}
+
+section{margin-top:30px}
+h2{font-size:1.1rem;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+h2 small{font-weight:600;color:var(--muted);font-size:.8rem;margin-left:6px}
+.new{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.new li{display:flex;gap:12px;padding:13px 14px;font-size:.88rem;color:var(--muted)}
+.new li+li{border-top:1px solid var(--line)}
+.new .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:1rem}
+.new b{display:block;color:var(--ink);font-size:.93rem}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;font-size:.9rem;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.steps li::before{background:var(--orange)}}
+.steps b{color:var(--ink)}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2px 14px}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:.88rem}
+.info div+div{border-top:1px solid var(--line)}
+.info span{color:var(--muted)}.info b{text-align:right;font-weight:700;word-break:break-all}
+.priv{font-size:.88rem;color:var(--muted)}
+.priv p+p{margin-top:8px}.priv b{color:var(--ink)}
+footer{margin-top:34px;text-align:center;font-size:.8rem;color:var(--muted)}
+footer b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.trail path,.field i{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
-<div class="toast" id="toast"></div>
-<div class="wrap">
-  <div class="hero">
-    <div class="badge">Winter Edition</div>
-    <div class="logo-wrap"><img src="assets/logo.png" alt="CrazyType" width="108" height="108" /></div>
-    <div class="brand">CrazyType Keyboard</div>
-    <div class="tag">AI · Suggestions · Frost themes · Roman Urdu</div>
-    <div class="ver-pill">Version 3.0.23 · Build 45</div>
-    <button class="dl-btn" id="dlBtn" type="button" onclick="startDownload()">
-      <span>⬇</span><span id="dlLabel">Download Winter APK</span>
-    </button>
-    <div class="progress-box" id="progBox">
-      <div class="prog-top"><span id="progState">Preparing...</span><span class="pct" id="progPct">0%</span></div>
-      <div class="bar"><i id="progBar"></i></div>
-      <div class="prog-meta"><span>Speed: <b id="progSpeed">-</b></span><span>Size: <b id="progSize">-</b></span></div>
-      <div class="status-line" id="statusLine"><div class="spin" id="spin"></div><span id="statusText">Connecting...</span></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header class="app">
+    <img src="assets/icon.png" alt="CrazyType Keyboard icon" width="84" height="84">
+    <div>
+      <h1>CrazyType Keyboard</h1>
+      <div class="dev">Eshaal Fatima</div>
+      <div class="sub">Winter Edition 2026</div>
     </div>
-    <p class="hint">Saves as <b style="color:var(--text)">crazytype keyboard.apk</b> · Android 7.0+</p>
+  </header>
+
+  <div class="facts">
+    <div><b>3.2.0</b>Version</div>
+    <div><b id="sizeTop">APK</b>Size</div>
+    <div><b>7.0+</b>Android</div>
   </div>
-  <div class="section">
-    <h2>App details</h2>
-    <div class="row"><span class="k">Name</span><span class="v">CrazyType Keyboard</span></div>
-    <div class="row"><span class="k">Edition</span><span class="v">Winter 2026</span></div>
-    <div class="row"><span class="k">Version</span><span class="v">3.0.23 (45)</span></div>
-    <div class="row"><span class="k">Package</span><span class="v">com.mrcrazy.keyboard</span></div>
-    <div class="row"><span class="k">Size</span><span class="v" id="apkSizeLabel">~ on download</span></div>
-    <div class="row"><span class="k">Requires</span><span class="v">Android 7.0+</span></div>
+
+  <button class="dl" id="dlBtn" type="button" onclick="startDownload()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>
+    <span id="dlLabel">Download APK</span>
+  </button>
+  <div class="prog" id="prog" role="status" aria-live="polite">
+    <div class="pt"><span id="pState">Connecting…</span><span id="pPct">0%</span></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="pm"><span>Speed <b id="pSpeed">–</b></span><span><b id="pSize">–</b></span></div>
   </div>
-  <div class="section">
-    <h2>Winter features</h2>
-    <div class="features">
-      <div class="feat"><strong>Frost themes</strong>6 ice and snow looks</div>
-      <div class="feat"><strong>Smart suggest</strong>Admin + training</div>
-      <div class="feat"><strong># Professional</strong>Urdu / English polish</div>
-      <div class="feat"><strong>Banners</strong>Welcome · weather · spam</div>
-      <div class="feat"><strong>Month end</strong>Typing summary</div>
-      <div class="feat"><strong>HMX sound</strong>Thocky key audio</div>
+  <p class="note">Saves as crazytype keyboard.apk · Build 50</p>
+
+  <div class="shot" aria-label="Keyboard preview">
+    <div class="chat">
+      <div class="msg">Kal milte hain?</div>
+      <div class="msg me">Haan, inshallah 👍</div>
     </div>
+    <div class="field">hello<i></i></div>
+    <div class="kb">
+      <div class="jb"><span>🕌</span><div><b>Jumma Mubarak · <span class="ur">جمعہ مبارک</span></b><small>May Allah accept your prayers &amp; duas</small></div></div>
+      <div class="sg"><span>hello</span><span>help</span><span>hero</span></div>
+      <div class="keys" id="keys">
+        <div class="r"><span class="k">q</span><span class="k">w</span><span class="k" data-k="e">e</span><span class="k">r</span><span class="k">t</span><span class="k">y</span><span class="k">u</span><span class="k">i</span><span class="k" data-k="o">o</span><span class="k">p</span></div>
+        <div class="r i"><span class="k">a</span><span class="k">s</span><span class="k">d</span><span class="k">f</span><span class="k">g</span><span class="k" data-k="h">h</span><span class="k">j</span><span class="k">k</span><span class="k" data-k="l">l</span></div>
+        <div class="r"><span class="k w">⇧</span><span class="k">z</span><span class="k">x</span><span class="k">c</span><span class="k">v</span><span class="k">b</span><span class="k">n</span><span class="k">m</span><span class="k w">⌫</span></div>
+        <div class="r"><span class="k w">?123</span><span class="k">,</span><span class="k sp">CrazyType · EN</span><span class="k">.</span><span class="k w on">⏎</span></div>
+        <svg class="trail" id="trail" aria-hidden="true"><path id="tp"/></svg>
+      </div>
+    </div>
+    <p class="cap">Glide across the letters to type. Hold space to switch to <span class="ur">اردو</span>.</p>
   </div>
-  <div class="section">
+
+  <section>
+    <h2>What’s new <small>Version 3.2.0</small></h2>
+    <ul class="new">
+      <li><span class="ic">〰️</span><div><b>Glide typing</b>Slide your finger over the letters and the word appears. Other guesses wait in the suggestion bar.</div></li>
+      <li><span class="ic">⌨️</span><div><b>English ⇄ Urdu keyboard</b>Hold the space bar to switch. The Urdu keyboard has every letter, with <span class="ur">،</span> and <span class="ur">۔</span> keys.</div></li>
+      <li><span class="ic">📖</span><div><b>13,000+ words</b>English, Roman Urdu and Urdu script suggestions and typo fixes.</div></li>
+      <li><span class="ic">🕌</span><div><b>Jumma banner on top</b>Its own slot above weather and update banners. Swipe it away for the day.</div></li>
+      <li><span class="ic">✨</span><div><b>Sharper app icon</b>The logo now fills the icon on every launcher.</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to install</h2>
+    <ol class="steps">
+      <li><b>Download the APK</b> with the button above.</li>
+      <li>Open it and allow <b>Install unknown apps</b> when Android asks.</li>
+      <li>Tap <b>Install</b>, then open CrazyType.</li>
+      <li>Turn on <b>CrazyType Keyboard</b> in Settings and pick it as your keyboard.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>App info</h2>
+    <div class="info">
+      <div><span>Version</span><b>3.2.0 (50)</b></div>
+      <div><span>Updated</span><b>December 2026</b></div>
+      <div><span>Size</span><b id="sizeInfo">Shown when you download</b></div>
+      <div><span>Requires</span><b>Android 7.0 or newer</b></div>
+      <div><span>Package</span><b>com.mrcrazy.keyboard</b></div>
+      <div><span>Developer</span><b>Eshaal Fatima</b></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Privacy</h2>
-    <div class="privacy"><b>CrazyType Keyboard</b> keeps data use minimal.
-      <ul>
-        <li><b>Clipboard</b> stays on your phone (optional).</li>
-        <li><b>Location</b> only for weather / area welcome when allowed.</li>
-        <li><b>AI / # polish</b> sends only the text you choose.</li>
-        <li><b>Anonymous ping</b> for updates.</li>
-        <li>We do <b>not</b> sell your data.</li>
-      </ul>
+    <div class="priv">
+      <p>Clipboard history and the words you teach the keyboard <b>stay on your phone</b>. Password fields never use suggestions or AI.</p>
+      <p>Location is used only for weather and the area welcome, and only if you allow it. AI polish sends only the text you choose. <b>Your data is never sold.</b></p>
     </div>
-  </div>
-  <div class="section">
-    <h2>Install tip</h2>
-    <div class="privacy">Download APK, allow Install unknown apps, Install, then enable CrazyType Keyboard in Settings.</div>
-  </div>
-  <footer>CrazyType Keyboard · Winter Edition<br>
-    <b style="color:var(--snow)">Develop by Eshaal Fatima</b>
-  </footer>
-</div>
+  </section>
+
+  <footer>CrazyType Keyboard 3.2.0 · Winter Edition<br>Developed by <b>Eshaal Fatima</b></footer>
+</main>
+
 <script>
-const APK_URL = "assets/crazytype-keyboard.apk";
-const SAVE_NAME = "crazytype keyboard.apk";
-const $ = id => document.getElementById(id);
-function toast(msg, err) {
-  const t = $("toast"); t.textContent = msg; t.className = "toast on" + (err ? " err" : "");
-  setTimeout(() => t.classList.remove("on"), 3200);
+const APK_URL="assets/crazytype-keyboard.apk", SAVE_NAME="crazytype keyboard.apk";
+const $=id=>document.getElementById(id);
+const fmt=n=>!n||n<0?"–":n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
+function setSize(n){if(n>0){$("sizeTop").textContent=fmt(n);$("sizeInfo").textContent=fmt(n);}}
+let busy=false;
+async function startDownload(){
+  if(busy)return;busy=true;
+  const btn=$("dlBtn"),box=$("prog");btn.disabled=true;$("dlLabel").textContent="Downloading…";
+  box.className="prog on";$("pBar").style.width="0%";$("pPct").textContent="0%";$("pState").textContent="Connecting…";$("pSpeed").textContent="–";$("pSize").textContent="–";
+  const t0=performance.now();let got=0,total=0;
+  try{
+    const res=await fetch(APK_URL,{cache:"no-store"});
+    if(!res.ok)throw new Error("APK file is missing. Put crazytype-keyboard.apk in the assets folder.");
+    total=+(res.headers.get("Content-Length")||0);setSize(total);
+    let blob;const rd=res.body&&res.body.getReader?res.body.getReader():null;
+    if(rd){const parts=[];$("pState").textContent="Downloading";
+      for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.byteLength;
+        $("pSpeed").textContent=fmt(got/Math.max((performance.now()-t0)/1000,.05))+"/s";
+        if(total>0){const p=Math.min(100,Math.round(got/total*100));$("pBar").style.width=p+"%";$("pPct").textContent=p+"%";$("pSize").textContent=fmt(got)+" of "+fmt(total);}
+        else{$("pBar").style.width=Math.min(92,10+got/50000)+"%";$("pPct").textContent=fmt(got);$("pSize").textContent=fmt(got);}}
+      blob=new Blob(parts,{type:"application/vnd.android.package-archive"});
+    }else{blob=new Blob([await res.arrayBuffer()],{type:"application/vnd.android.package-archive"});}
+    setSize(blob.size);$("pBar").style.width="100%";$("pPct").textContent="100%";$("pSize").textContent=fmt(blob.size);
+    $("pState").textContent="Downloaded";box.className="prog on ok";
+    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=SAVE_NAME;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),3000);$("dlLabel").textContent="Download again";
+  }catch(e){box.className="prog on err";$("pState").textContent=e.message||"Download failed. Check your connection and try again.";$("pPct").textContent="";$("dlLabel").textContent="Try again";}
+  finally{busy=false;btn.disabled=false;}
 }
-function fmtBytes(n) {
-  if (!n || n < 0) return "-";
-  if (n < 1024) return n + " B";
-  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
-  return (n / (1024 * 1024)).toFixed(2) + " MB";
+fetch(APK_URL,{method:"HEAD",cache:"no-store"}).then(r=>r.ok&&setSize(+(r.headers.get("Content-Length")||0))).catch(()=>{});
+
+/* glide trail through h-e-l-l-o, measured from the real keys so it fits any screen */
+function drawTrail(){
+  const box=$("keys").getBoundingClientRect(),c=k=>{const r=document.querySelector('[data-k="'+k+'"]').getBoundingClientRect();return[r.left-box.left+r.width/2,r.top-box.top+r.height/2]};
+  const p=["h","e","l","o"].map(c);$("trail").setAttribute("viewBox","0 0 "+box.width+" "+box.height);
+  $("tp").setAttribute("d","M"+p[0]+" Q"+(p[0][0]-10)+","+(p[1][1]+20)+" "+p[1]+" T"+p[2]+" Q"+(p[2][0]+10)+","+(p[3][1]+16)+" "+p[3]);
 }
-function fmtSpeed(bps) {
-  if (!bps || bps < 0) return "-";
-  if (bps < 1024) return Math.round(bps) + " B/s";
-  if (bps < 1024 * 1024) return (bps / 1024).toFixed(1) + " KB/s";
-  return (bps / (1024 * 1024)).toFixed(2) + " MB/s";
-}
-let busy = false;
-async function startDownload() {
-  if (busy) return; busy = true;
-  const btn = $("dlBtn"); $("dlLabel").textContent = "Downloading..."; btn.disabled = true;
-  $("progBox").classList.add("on"); $("progBar").style.width = "0%"; $("progPct").textContent = "0%";
-  $("progSpeed").textContent = "-"; $("progSize").textContent = "-"; $("progState").textContent = "Connecting...";
-  $("statusText").textContent = "Fetching APK..."; $("statusLine").classList.remove("done"); $("spin").style.display = "block";
-  const t0 = performance.now(); let loaded = 0, total = 0;
-  try {
-    const res = await fetch(APK_URL, { cache: "no-store" });
-    if (!res.ok) throw new Error("APK not found. Place assets/crazytype-keyboard.apk");
-    total = Number(res.headers.get("Content-Length") || 0);
-    if (total > 0) { $("progSize").textContent = fmtBytes(total); $("apkSizeLabel").textContent = fmtBytes(total); }
-    const reader = res.body && res.body.getReader ? res.body.getReader() : null;
-    let blob;
-    if (reader) {
-      const chunks = [];
-      $("progState").textContent = "Downloading"; $("statusText").textContent = "Transfer in progress...";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value); loaded += value.byteLength;
-        $("progSpeed").textContent = fmtSpeed(loaded / Math.max((performance.now() - t0) / 1000, 0.05));
-        if (total > 0) {
-          const pct = Math.min(100, Math.round((loaded / total) * 100));
-          $("progBar").style.width = pct + "%"; $("progPct").textContent = pct + "%";
-          $("progSize").textContent = fmtBytes(loaded) + " / " + fmtBytes(total);
-        } else {
-          $("progBar").style.width = Math.min(92, 10 + Math.round(loaded / 50000)) + "%";
-          $("progPct").textContent = fmtBytes(loaded); $("progSize").textContent = fmtBytes(loaded);
-        }
-      }
-      blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
-    } else {
-      const buf = await res.arrayBuffer(); loaded = buf.byteLength;
-      blob = new Blob([buf], { type: "application/vnd.android.package-archive" });
-      $("progBar").style.width = "100%"; $("progPct").textContent = "100%"; $("progSize").textContent = fmtBytes(loaded);
-      $("progSpeed").textContent = fmtSpeed(loaded / Math.max((performance.now() - t0) / 1000, 0.05));
-    }
-    $("progBar").style.width = "100%"; $("progPct").textContent = "100%";
-    if (total <= 0) $("progSize").textContent = fmtBytes(blob.size);
-    $("progState").textContent = "Complete"; $("spin").style.display = "none";
-    $("statusLine").classList.add("done"); $("statusText").textContent = "Ready - saving file...";
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = SAVE_NAME;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    $("dlLabel").textContent = "Download again"; toast("Download complete");
-  } catch (e) {
-    $("progState").textContent = "Failed"; $("spin").style.display = "none";
-    $("statusText").textContent = e.message || "Download failed"; toast(e.message || "Download failed", true);
-    $("dlLabel").textContent = "Retry download";
-  } finally { busy = false; btn.disabled = false; }
-}
-(async () => {
-  try {
-    const res = await fetch(APK_URL, { method: "HEAD", cache: "no-store" });
-    if (res.ok) {
-      const len = Number(res.headers.get("Content-Length") || 0);
-      if (len > 0) $("apkSizeLabel").textContent = fmtBytes(len);
-    }
-  } catch (_) {}
-})();
-(function () {
-  const c = document.getElementById("snow"); const ctx = c.getContext("2d");
-  let w, h, flakes = [];
-  function resize() {
-    w = c.width = window.innerWidth; h = c.height = window.innerHeight;
-    flakes = Array.from({ length: 55 }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.5,
-      v: 0.6 + Math.random() * 1.6, d: -0.4 + Math.random() * 0.8
-    }));
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(232,244,255,0.85)";
-    for (const f of flakes) {
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-      f.y += f.v; f.x += f.d + Math.sin(f.y * 0.02) * 0.3;
-      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-      if (f.x < -4) f.x = w + 4; if (f.x > w + 4) f.x = -4;
-    }
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener("resize", resize); resize(); draw();
-})();
+addEventListener("resize",drawTrail);drawTrail();
+
+/* light snowfall */
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("snow"),x=c.getContext("2d");let w,h,f=[];
+  const dark=matchMedia("(prefers-color-scheme: dark)");
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:36},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2,v:.4+Math.random(),d:Math.random()-.5}))}
+  function dr(){x.clearRect(0,0,w,h);x.fillStyle=dark.matches?"rgba(230,240,255,.7)":"rgba(140,165,200,.45)";
+    for(const s of f){x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();s.y+=s.v;s.x+=s.d*.5;if(s.y>h+4){s.y=-4;s.x=Math.random()*w}}
+    requestAnimationFrame(dr)}
+  addEventListener("resize",rs);rs();dr();})();
 </script>
 </body>
 </html>
