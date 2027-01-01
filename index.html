@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B1A2E" />
+<meta name="description" content="CrazyType Keyboard by MrCrazy Digital Company — Ramadan Kareem edition. AI, Gmail, themes, clipboard and more." />
+<title>CrazyType Keyboard · Ramadan Kareem · MrCrazy Digital</title>
+<link rel="icon" href="assets/logo_mark.png" />
+<style>
+  :root {
+    --bg: #070f1c; --card: #0e1a2e; --line: #1e3050; --text: #fff6e8;
+    --muted: #a8b8d0; --gold: #f5d76e; --ice: #ffd27a; --blue: #ff7a18;
+    --blue2: #e65100; --orange: #ff7a18; --green: #2dd4a8; --navy: #0b1a2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -15%, #1a3050 0%, transparent 55%),
+      radial-gradient(600px 360px at 100% 80%, #2a1810 0%, transparent 50%),
+      var(--bg);
+    color: var(--text); min-height: 100vh; line-height: 1.5; overflow-x: hidden;
+  }
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .wrap { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 24px 16px 56px; }
+  .hero {
+    text-align: center; background: linear-gradient(165deg, #0b1a2e 0%, #152538 55%, #1a1008 100%);
+    border: 1px solid rgba(245,215,110,.28); border-radius: 26px; padding: 0 0 24px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 20, 50, .55);
+  }
+  .hero-banner { width: 100%; height: 150px; object-fit: cover; display: block; border-bottom: 1px solid rgba(245,215,110,.2); }
+  .logo-wrap {
+    width: 96px; height: 96px; margin: -40px auto 12px; border-radius: 22px;
+    background: linear-gradient(145deg, #1a2a40, #0c1c30); border: 3px solid rgba(245,215,110,.45);
+    display: grid; place-items: center; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  }
+  .logo-wrap img { width: 86px; height: 86px; object-fit: contain; }
+  .company { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .brand {
+    font-size: 1.55rem; font-weight: 900;
+    background: linear-gradient(90deg, #fff6e8 20%, var(--gold), var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ramadan { font-size: 14px; color: var(--gold); margin-top: 4px; font-weight: 700; letter-spacing: .06em; }
+  .tag { color: var(--muted); font-size: 13px; margin: 6px 14px 12px; }
+  .ver-pill {
+    display: inline-flex; gap: 6px; align-items: center; background: #0e2038; border: 1px solid rgba(245,215,110,.35);
+    color: var(--gold); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .ver-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dl-btn {
+    width: calc(100% - 32px); margin: 0 16px; border: 0; border-radius: 16px; padding: 15px 16px;
+    font-size: 15px; font-weight: 800; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #e65100, #ff7a18 55%, #ffb074);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 10px 28px rgba(230, 81, 0, .35);
+  }
+  .dl-btn:disabled { opacity: .65; cursor: wait; }
+  .progress-box {
+    display: none; margin: 14px 16px 0; padding: 12px 14px; background: #0a1422;
+    border: 1px solid var(--line); border-radius: 14px; text-align: left;
+  }
+  .progress-box.on { display: block; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .prog-top .pct { color: var(--gold); font-weight: 800; }
+  .bar { height: 8px; background: #152238; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #e65100, #f5d76e); border-radius: 99px; transition: width .15s; }
+  .prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .status-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .status-line.done { color: var(--green); }
+  .spin { width: 14px; height: 14px; border: 2px solid #2a5080; border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hint { font-size: 12px; color: var(--muted); margin: 12px 16px 0; }
+  .section { margin-top: 14px; background: var(--card); border: 1px solid rgba(245,215,110,.18); border-radius: 20px; padding: 16px 16px 14px; }
+  .section h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; font-weight: 800; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #152238; font-size: 13px; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: var(--muted); }
+  .row .v { color: var(--text); font-weight: 600; text-align: right; word-break: break-all; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .feat { background: #0c1524; border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 11px; font-size: 12px; color: var(--muted); }
+  .feat .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; margin-bottom: 8px; background: linear-gradient(135deg, #1a2a40, #0e2038); border: 1px solid rgba(245,215,110,.3); }
+  .feat strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+  .highlights { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .highlights::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 72%; scroll-snap-align: start; border-radius: 16px; overflow: hidden; border: 1px solid rgba(245,215,110,.22); background: #0c1524; }
+  .shot img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .shot .cap { padding: 10px 12px; font-size: 12px; color: var(--muted); }
+  .shot .cap b { color: var(--text); display: block; font-size: 13px; margin-bottom: 2px; }
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #152238; font-size: 13px; }
+  .step:last-child { border-bottom: 0; }
+  .step::before { counter-increment: step; content: counter(step); flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #e65100, #ff7a18); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+  footer { text-align: center; margin-top: 22px; font-size: 12px; color: var(--muted); }
+  footer b { color: var(--text); }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px); background: #123524; color: #6dffb0; padding: 12px 18px; border-radius: 14px; font-weight: 700; font-size: 13px; transition: transform .3s; z-index: 50; max-width: 90vw; text-align: center; }
+  .toast.on { transform: translate(-50%, 0); } .toast.err { background: #3a1520; color: #ff8fa3; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <div class="hero">
+    <img class="hero-banner" src="assets/banner.png" alt="CrazyType Ramadan Kareem" />
+    <div class="logo-wrap"><img src="assets/logo_mark.png" alt="CrazyType" width="86" height="86" /></div>
+    <div class="company">MrCrazy Digital Company</div>
+    <div class="brand">CrazyType Keyboard</div>
+    <div class="ramadan">🌙 Ramadan Kareem · رمضان كريم</div>
+    <div class="tag">AI · Smart Gmail · Themes · Voice · Mehr Nastaliq Urdu</div>
+    <div class="ver-pill"><span class="dot"></span> Version 3.4.3 · Build 65</div>
+    <button class="dl-btn" id="dlBtn" type="button" onclick="startDownload()">
+      <span>⬇</span><span id="dlLabel">Download APK</span>
+    </button>
+    <div class="progress-box" id="progBox">
+      <div class="prog-top"><span id="progState">Preparing…</span><span class="pct" id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog-meta"><span>Speed: <b id="progSpeed">—</b></span><span>Size: <b id="progSize">—</b></span></div>
+      <div class="status-line" id="statusLine"><div class="spin" id="spin"></div><span id="statusText">Connecting…</span></div>
+    </div>
+    <p class="hint">Saves as <b style="color:var(--text)">CrazyType-Keyboard.apk</b> · Android 7.0+</p>
+  </div>
+
+  <div class="section">
+    <h2>Highlights</h2>
+    <div class="highlights">
+      <div class="shot">
+        <img src="assets/banner.png" alt="Ramadan" />
+        <div class="cap"><b>Ramadan Kareem edition</b>Lanterns · moon · CT topi mark</div>
+      </div>
+      <div class="shot">
+        <img src="assets/splash.jpg" alt="Splash" />
+        <div class="cap"><b>Full-screen splash</b>Preparing your Ramadan theme…</div>
+      </div>
+      <div class="shot">
+        <img src="assets/logo.png" alt="Logo" style="object-fit:contain;background:#0a1422;padding:16px;height:150px" />
+        <div class="cap"><b>CrazyType · Ramadan</b>Default theme · space 🌙 CrazyType</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>What's new in 3.4.3</h2>
+    <div class="features">
+      <div class="feat"><div class="ico">🌙</div><strong>Ramadan theme</strong>Default navy · gold · lantern space</div>
+      <div class="feat"><div class="ico">🕌</div><strong>Islamic banners</strong>Ramadan · Jumma · Eid</div>
+      <div class="feat"><div class="ico">✍️</div><strong>Mehr Nastaliq</strong>Clear bold Urdu keys</div>
+      <div class="feat"><div class="ico">🎙</div><strong>Voice report</strong>Urdu speech → fixed text</div>
+      <div class="feat"><div class="ico">🤖</div><strong>AI + languages</strong>Eng · Urdu · Pashto · Arabic</div>
+      <div class="feat"><div class="ico">📧</div><strong>Smart Gmail</strong>Accounts in keyboard suggest</div>
+      <div class="feat"><div class="ico">🔧</div><strong>Maintenance</strong>Admin instant ON/OFF banner</div>
+      <div class="feat"><div class="ico">😊</div><strong>Emoji strip</strong>Context suggest while typing</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>App details</h2>
+    <div class="row"><span class="k">Name</span><span class="v">CrazyType Keyboard</span></div>
+    <div class="row"><span class="k">Publisher</span><span class="v">MrCrazy Digital Company</span></div>
+    <div class="row"><span class="k">Version</span><span class="v">3.4.3 (65)</span></div>
+    <div class="row"><span class="k">Edition</span><span class="v">Ramadan Kareem</span></div>
+    <div class="row"><span class="k">Package</span><span class="v">com.mrcrazy.keyboard</span></div>
+    <div class="row"><span class="k">Size</span><span class="v" id="apkSizeLabel">~ on download</span></div>
+    <div class="row"><span class="k">Requires</span><span class="v">Android 7.0+</span></div>
+  </div>
+
+  <div class="section">
+    <h2>Install steps</h2>
+    <div class="steps">
+      <div class="step">Download APK from this page</div>
+      <div class="step">Allow install from this browser / source</div>
+      <div class="step">Open app → Enable CrazyType in system settings</div>
+      <div class="step">Choose CrazyType as input method · enter name &amp; DOB</div>
+    </div>
+  </div>
+
+  <footer>
+    🌙 Ramadan Kareem<br />
+    Developed by <b>MrCrazy Digital Company</b><br />
+    CrazyType Keyboard · v3.4.3<br />
+    <span style="opacity:.7">For support use in-app Complaint / Report</span>
+  </footer>
+</div>
+<script>
+const APK_URL = "assets/CrazyType-Keyboard.apk";
+const SAVE_NAME = "CrazyType-Keyboard.apk";
+const $ = id => document.getElementById(id);
+let busy = false;
+function toast(t, err) {
+  const el = $("toast"); el.textContent = t;
+  el.className = "toast" + (err ? " err" : "") + " on";
+  setTimeout(() => el.classList.remove("on"), 3200);
+}
+function fmtBytes(n) {
+  if (!n || n < 0) return "—";
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(1) + " MB";
+}
+function fmtSpeed(bps) {
+  if (!bps || bps < 1) return "—";
+  if (bps < 1024) return Math.round(bps) + " B/s";
+  if (bps < 1048576) return (bps / 1024).toFixed(1) + " KB/s";
+  return (bps / 1048576).toFixed(1) + " MB/s";
+}
+async function startDownload() {
+  if (busy) return; busy = true;
+  const btn = $("dlBtn"); btn.disabled = true;
+  $("dlLabel").textContent = "Downloading…";
+  $("progBox").classList.add("on");
+  $("progState").textContent = "Downloading…"; $("progPct").textContent = "0%";
+  $("progBar").style.width = "0%"; $("progSpeed").textContent = "—"; $("progSize").textContent = "—";
+  $("spin").style.display = "block"; $("statusLine").classList.remove("done");
+  $("statusText").textContent = "Connecting…";
+  try {
+    const t0 = performance.now();
+    const res = await fetch(APK_URL + (APK_URL.includes("?") ? "&" : "?") + "_=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status + " — APK not found. Place file in assets/ or set APK_URL.");
+    const total = Number(res.headers.get("Content-Length") || 0);
+    let loaded = 0; let blob;
+    if (res.body && typeof res.body.getReader === "function") {
+      const reader = res.body.getReader(); const chunks = [];
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); loaded += value.length;
+        const pct = total > 0 ? Math.min(100, Math.round(loaded * 100 / total)) : 0;
+        $("progBar").style.width = pct + "%";
+        $("progPct").textContent = (total > 0 ? pct : "…") + (total > 0 ? "%" : "");
+        $("progSize").textContent = fmtBytes(loaded) + (total > 0 ? " / " + fmtBytes(total) : "");
+        $("progSpeed").textContent = fmtSpeed(loaded / Math.max((performance.now() - t0) / 1000, 0.05));
+        $("statusText").textContent = "Downloading…";
+      }
+      blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
+    } else {
+      const buf = await res.arrayBuffer(); loaded = buf.byteLength;
+      blob = new Blob([buf], { type: "application/vnd.android.package-archive" });
+      $("progBar").style.width = "100%"; $("progPct").textContent = "100%"; $("progSize").textContent = fmtBytes(loaded);
+    }
+    $("progBar").style.width = "100%"; $("progPct").textContent = "100%";
+    if (total <= 0) $("progSize").textContent = fmtBytes(blob.size);
+    $("progState").textContent = "Complete"; $("spin").style.display = "none";
+    $("statusLine").classList.add("done"); $("statusText").textContent = "Ready — saving file…";
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = SAVE_NAME;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    $("dlLabel").textContent = "Download again";
+    toast("Download complete · Ramadan Kareem · MrCrazy Digital");
+  } catch (e) {
+    $("progState").textContent = "Failed"; $("spin").style.display = "none";
+    $("statusText").textContent = e.message || "Download failed";
+    toast(e.message || "Download failed", true);
+    $("dlLabel").textContent = "Retry download";
+  } finally { busy = false; btn.disabled = false; }
+}
+(async () => {
+  try {
+    const res = await fetch(APK_URL, { method: "HEAD", cache: "no-store" });
+    if (res.ok) {
+      const len = Number(res.headers.get("Content-Length") || 0);
+      if (len > 0) $("apkSizeLabel").textContent = fmtBytes(len);
+    }
+  } catch (_) {}
+})();
+(function () {
+  const c = document.getElementById("fx"); const ctx = c.getContext("2d");
+  let w, h, dots = [];
+  function resize() {
+    w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+    dots = Array.from({ length: 36 }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.8,
+      v: 0.2 + Math.random() * 0.55, d: -0.2 + Math.random() * 0.4
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(245,215,110,0.28)";
+    for (const f of dots) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      f.y += f.v; f.x += f.d;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      if (f.x < -4) f.x = w + 4; if (f.x > w + 4) f.x = -4;
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize); resize(); draw();
+})();
+</script>
+</body>
+</html>
